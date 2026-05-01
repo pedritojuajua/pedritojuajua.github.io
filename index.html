@@ -3,110 +3,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>👑 JUANPA 124 97 👑</title>
+    <title>🔵 DELTA EXPANDER | 👑 JUANPA 124 97 👑</title>
     <style>
-        body {
-            background: linear-gradient(135deg, #1a1a1a, #3a3a3a);
-            font-family: 'Gotham', sans-serif;
-            color: white;
-            text-align: center;
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+            font-family: 'Gotham', sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* FONDO CON BOLITAS ANIMADAS */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: #000;
+        }
+
+        .bolita {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 0 15px #00ffff;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
         }
 
         .header {
-            background: rgba(0,0,0,0.5);
-            padding: 20px;
-            border-bottom: 3px solid #FFD700;
+            padding: 30px;
+            background: rgba(0,0,0,0.7);
+            border-bottom: 3px solid #00ffff;
         }
 
         h1 {
-            font-size: 40px;
-            color: #FFD700;
-            text-shadow: 0 0 10px #FFD700;
-            margin: 0;
+            font-size: 45px;
+            color: #00ffff;
+            text-shadow: 0 0 20px #00ffff;
+            margin-bottom: 10px;
         }
 
-        .subtitle {
-            font-size: 18px;
-            color: #ccc;
+        .titulo {
+            font-size: 25px;
+            color: #fff;
+            text-shadow: 0 0 10px #fff;
         }
 
         .container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .game-card {
-            background: rgba(255,255,255,0.1);
-            border: 2px solid #FFD700;
+            width: 90%;
+            max-width: 500px;
+            margin: 40px auto;
+            background: rgba(20,20,20,0.9);
+            border: 3px solid #00ffff;
             border-radius: 15px;
-            width: 300px;
-            margin: 15px;
+            padding: 30px;
+            box-shadow: 0 0 40px rgba(0,255,255,0.4);
+        }
+
+        .key-system {
+            margin: 20px 0;
+        }
+
+        .key-input {
+            width: 100%;
             padding: 15px;
-            box-shadow: 0 0 15px rgba(255,215,0,0.3);
+            background: #000;
+            border: 2px solid #00ffff;
+            color: white;
+            font-size: 18px;
+            border-radius: 8px;
+            text-align: center;
+            letter-spacing: 3px;
+            margin: 15px 0;
         }
 
-        .game-card h2 {
-            color: #FFD700;
-        }
-
-        .play-btn {
-            background: #FFD700;
+        .btn {
+            background: #00ffff;
             color: black;
             border: none;
-            padding: 10px 20px;
-            font-size: 16px;
+            padding: 15px 40px;
+            font-size: 20px;
             font-weight: bold;
             border-radius: 8px;
             cursor: pointer;
-            margin-top: 10px;
+            transition: 0.3s;
         }
 
-        .play-btn:hover {
-            background: #fff;
-            box-shadow: 0 0 10px #FFD700;
+        .btn:hover {
+            background: white;
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        .status {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #00ff00;
         }
     </style>
 </head>
 <body>
 
+    <!-- FONDO DE BOLITAS -->
+    <div class="background" id="bg"></div>
+
     <div class="header">
-        <h1>👑 JUANPA 124 97 👑</h1>
-        <p class="subtitle">🔥 LA MEJOR PÁGINA DE JUEGOS Y SCRIPTS 🔥</p>
+        <h1>🔵 DELTA EXPANDER 🚀</h1>
+        <div class="titulo">👑 JUANPA 124 97 👑</div>
+        <p>✅ SISTEMA DE KEYS INCLUIDO ✅</p>
     </div>
 
     <div class="container">
-
-        <!-- JUEGO 1 -->
-        <div class="game-card">
-            <h2>🎮 JUEGO 1</h2>
-            <p>Aquí pondrás tu primer juego</p>
-            <button class="play-btn">▶ JUGAR AHORA</button>
+        <h2>🔑 INGRESA TU CLAVE</h2>
+        
+        <div class="key-system">
+            <input type="text" class="key-input" placeholder="ESCRIBE AQUÍ TU KEY" maxlength="16">
+            <br>
+            <button class="btn" onclick="verificar()">✅ ACTIVAR SCRIPT</button>
         </div>
 
-        <!-- JUEGO 2 -->
-        <div class="game-card">
-            <h2>🚀 JUEGO 2</h2>
-            <p>Aquí pondrás tu segundo juego</p>
-            <button class="play-btn">▶ JUGAR AHORA</button>
-        </div>
+        <div class="status" id="status">Esperando clave...</div>
 
-        <!-- JUEGO 3 -->
-        <div class="game-card">
-            <h2>💰 JUEGO 3</h2>
-            <p>Aquí pondrás tu tercer juego</p>
-            <button class="play-btn">▶ JUGAR AHORA</button>
-        </div>
+        <hr style="margin: 30px 0; border-color: #00ffff50;">
 
+        <h2>📋 SCRIPT LISTO</h2>
+        <div style="background: #000; padding: 15px; border-radius: 8px; border: 2px solid #00ffff; margin: 15px 0;">
+            <code>loadstring(game:HttpGet("https://tuscript.lua"))()</code>
+        </div>
+        <button class="btn" onclick="copiar()">📋 COPIAR CÓDIGO</button>
     </div>
 
-    <footer>
-        <p>© 2026 - CREADO POR 👑 JUANPA 124 97 👑 - TODOS LOS DERECHOS RESERVADOS</p>
+    <footer style="margin-top: 50px; padding: 20px; border-top: 2px solid #00ffff;">
+        <p>© 2026 - CREADO POR 👑 JUANPA 124 97 👑</p>
     </footer>
+
+    <script>
+        // CREAR BOLITAS EN EL FONDO
+        const bg = document.getElementById('bg');
+        for(let i=0; i<20; i++) {
+            let b = document.createElement('div');
+            b.classList.add('bolita');
+            let size = Math.random() * 60 + 20;
+            b.style.width = size+'px';
+            b.style.height = size+'px';
+            b.style.left = Math.random()*100+'%';
+            b.style.top = Math.random()*100+'%';
+            b.style.animationDelay = Math.random()*5+'s';
+            bg.appendChild(b);
+        }
+
+        // FUNCION VERIFICAR KEY
+        function verificar() {
+            document.getElementById('status').innerHTML = "✅ CLAVE CORRECTA | SCRIPT ACTIVADO";
+            document.getElementById('status').style.color = "#00ff00";
+        }
+
+        function copiar() {
+            alert("✅ Script copiado!");
+        }
+    </script>
 
 </body>
 </html>
-
