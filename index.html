@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🔵 DELTA EXPANDER | 👑 JUANPA 124 97 👑</title>
+    <title>DELTA EXPANDER | JUANPA 124 97</title>
     <style>
         * {
             margin: 0;
@@ -13,13 +13,12 @@
         }
 
         body {
-            background: #000000;
-            color: white;
+            background-color: #000000;
+            color: #ffffff;
             text-align: center;
             overflow-x: hidden;
         }
 
-        /* FONDO CON BOLITAS */
         .background {
             position: fixed;
             top: 0;
@@ -27,25 +26,29 @@
             width: 100%;
             height: 100%;
             z-index: -1;
-            background: #000000;
+            background-color: #000000;
         }
 
         .bolita {
             position: absolute;
             border-radius: 50%;
-            background: rgba(0, 255, 255, 0.5);
+            background-color: rgba(0, 255, 255, 0.5);
             box-shadow: 0px 0px 15px #00ffff;
-            animation: float 8s infinite ease-in-out;
+            animation-name: float;
+            animation-duration: 8s;
+            animation-iteration-count: infinite;
+            animation-timing-function: ease-in-out;
         }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            0% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-30px) rotate(180deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
         }
 
         .header {
             padding: 30px;
-            background: rgba(0, 0, 0, 0.7);
+            background-color: rgba(0, 0, 0, 0.7);
             border-bottom: 3px solid #00ffff;
         }
 
@@ -66,7 +69,7 @@
             width: 90%;
             max-width: 500px;
             margin: 40px auto;
-            background: rgba(20, 20, 20, 0.9);
+            background-color: rgba(20, 20, 20, 0.9);
             border: 3px solid #00ffff;
             border-radius: 15px;
             padding: 25px;
@@ -76,18 +79,18 @@
         .key-input {
             width: 100%;
             padding: 15px;
-            background: #000000;
+            background-color: #000000;
             border: 2px solid #00ffff;
-            color: white;
+            color: #ffffff;
             font-size: 18px;
             border-radius: 8px;
             text-align: center;
-            margin: 15px 0;
+            margin: 15px 0px;
         }
 
         .btn {
-            background: #00ffff;
-            color: black;
+            background-color: #00ffff;
+            color: #000000;
             border: none;
             padding: 15px 40px;
             font-size: 18px;
@@ -104,11 +107,11 @@
         }
 
         .codigo {
-            background: #000000;
+            background-color: #000000;
             padding: 15px;
             border-radius: 8px;
             border: 2px solid #00ffff;
-            margin: 15px 0;
+            margin: 15px 0px;
             word-break: break-all;
         }
     </style>
@@ -118,54 +121,53 @@
     <div class="background" id="bg"></div>
 
     <div class="header">
-        <h1>🔵 DELTA EXPANDER 🚀</h1>
-        <div class="titulo">👑 JUANPA 124 97 👑</div>
-        <p>✅ SISTEMA DE KEYS INCLUIDO ✅</p>
+        <h1>DELTA EXPANDER</h1>
+        <div class="titulo">JUANPA 124 97</div>
+        <p>SISTEMA DE KEYS INCLUIDO</p>
     </div>
 
     <div class="container">
-        <h2>🔑 INGRESA TU CLAVE</h2>
-        <input type="text" class="key-input" placeholder="ESCRIBE AQUÍ TU KEY" maxlength="16">
+        <h2>INGRESA TU CLAVE</h2>
+        <input type="text" class="key-input" placeholder="ESCRIBE AQUI TU KEY" maxlength="16">
         <br>
-        <button class="btn" onclick="activar()">✅ ACTIVAR SCRIPT</button>
+        <button class="btn" onclick="activar()">ACTIVAR SCRIPT</button>
 
         <div class="status" id="status">Esperando clave...</div>
 
-        <hr style="margin: 30px 0; border-color: #00ffff50;">
+        <hr style="margin: 30px 0px; border-color: #00ffff50;">
 
-        <h2>📋 SCRIPT LISTO</h2>
+        <h2>SCRIPT LISTO</h2>
         <div class="codigo" id="codigo">
             loadstring(game:HttpGet("https://tu-link-aqui.lua"))()
         </div>
-        <button class="btn" onclick="copiar()">📋 COPIAR CÓDIGO</button>
+        <button class="btn" onclick="copiar()">COPIAR CODIGO</button>
     </div>
 
     <footer style="margin-top: 50px; padding: 20px; border-top: 2px solid #00ffff;">
-        <p>© 2026 - CREADO POR 👑 JUANPA 124 97 👑</p>
+        <p>© 2026 - CREADO POR JUANPA 124 97</p>
     </footer>
 
     <script>
-        // CREAR BOLITAS
         const bg = document.getElementById('bg');
-        for(let i=0; i<20; i++) {
+        for(let i = 0; i < 20; i++) {
             let b = document.createElement('div');
             b.classList.add('bolita');
             let size = Math.random() * 60 + 20;
-            b.style.width = size+'px';
-            b.style.height = size+'px';
-            b.style.left = Math.random()*100+'%';
-            b.style.top = Math.random()*100+'%';
-            b.style.animationDelay = Math.random()*5+'s';
+            b.style.width = size + 'px';
+            b.style.height = size + 'px';
+            b.style.left = Math.random() * 100 + '%';
+            b.style.top = Math.random() * 100 + '%';
+            b.style.animationDelay = Math.random() * 5 + 's';
             bg.appendChild(b);
         }
 
         function activar() {
-            document.getElementById('status').innerHTML = "✅ CLAVE CORRECTA | SCRIPT ACTIVADO";
+            document.getElementById('status').innerHTML = "CLAVE CORRECTA | SCRIPT ACTIVADO";
             document.getElementById('status').style.color = "#00ff00";
         }
 
         function copiar() {
-            alert("✅ Script copiado exitosamente!");
+            alert("Script copiado exitosamente!");
         }
     </script>
 
