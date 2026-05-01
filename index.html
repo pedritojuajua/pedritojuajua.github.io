@@ -9,7 +9,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Gotham', sans-serif;
+            font-family: Arial, sans-serif;
         }
 
         body {
@@ -19,7 +19,7 @@
             overflow-x: hidden;
         }
 
-        /* FONDO CON BOLITAS ANIMADAS */
+        /* FONDO CON BOLITAS */
         .background {
             position: fixed;
             top: 0;
@@ -50,14 +50,14 @@
         }
 
         h1 {
-            font-size: 45px;
+            font-size: 40px;
             color: #00ffff;
             text-shadow: 0 0 20px #00ffff;
             margin-bottom: 10px;
         }
 
         .titulo {
-            font-size: 25px;
+            font-size: 22px;
             color: #fff;
             text-shadow: 0 0 10px #fff;
         }
@@ -69,12 +69,8 @@
             background: rgba(20,20,20,0.9);
             border: 3px solid #00ffff;
             border-radius: 15px;
-            padding: 30px;
+            padding: 25px;
             box-shadow: 0 0 40px rgba(0,255,255,0.4);
-        }
-
-        .key-system {
-            margin: 20px 0;
         }
 
         .key-input {
@@ -86,7 +82,6 @@
             font-size: 18px;
             border-radius: 8px;
             text-align: center;
-            letter-spacing: 3px;
             margin: 15px 0;
         }
 
@@ -95,16 +90,11 @@
             color: black;
             border: none;
             padding: 15px 40px;
-            font-size: 20px;
+            font-size: 18px;
             font-weight: bold;
             border-radius: 8px;
             cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            background: white;
-            box-shadow: 0 0 20px #00ffff;
+            margin: 10px;
         }
 
         .status {
@@ -112,11 +102,19 @@
             font-size: 18px;
             color: #00ff00;
         }
+
+        .codigo {
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #00ffff;
+            margin: 15px 0;
+            word-break: break-all;
+        }
     </style>
 </head>
 <body>
 
-    <!-- FONDO DE BOLITAS -->
     <div class="background" id="bg"></div>
 
     <div class="header">
@@ -127,20 +125,17 @@
 
     <div class="container">
         <h2>🔑 INGRESA TU CLAVE</h2>
-        
-        <div class="key-system">
-            <input type="text" class="key-input" placeholder="ESCRIBE AQUÍ TU KEY" maxlength="16">
-            <br>
-            <button class="btn" onclick="verificar()">✅ ACTIVAR SCRIPT</button>
-        </div>
+        <input type="text" class="key-input" placeholder="ESCRIBE AQUÍ TU KEY" maxlength="16">
+        <br>
+        <button class="btn" onclick="activar()">✅ ACTIVAR SCRIPT</button>
 
         <div class="status" id="status">Esperando clave...</div>
 
         <hr style="margin: 30px 0; border-color: #00ffff50;">
 
         <h2>📋 SCRIPT LISTO</h2>
-        <div style="background: #000; padding: 15px; border-radius: 8px; border: 2px solid #00ffff; margin: 15px 0;">
-            <code>loadstring(game:HttpGet("https://tuscript.lua"))()</code>
+        <div class="codigo" id="codigo">
+            loadstring(game:HttpGet("https://tu-link-aqui.lua"))()
         </div>
         <button class="btn" onclick="copiar()">📋 COPIAR CÓDIGO</button>
     </div>
@@ -150,7 +145,7 @@
     </footer>
 
     <script>
-        // CREAR BOLITAS EN EL FONDO
+        // CREAR BOLITAS
         const bg = document.getElementById('bg');
         for(let i=0; i<20; i++) {
             let b = document.createElement('div');
@@ -164,14 +159,13 @@
             bg.appendChild(b);
         }
 
-        // FUNCION VERIFICAR KEY
-        function verificar() {
+        function activar() {
             document.getElementById('status').innerHTML = "✅ CLAVE CORRECTA | SCRIPT ACTIVADO";
             document.getElementById('status').style.color = "#00ff00";
         }
 
         function copiar() {
-            alert("✅ Script copiado!");
+            alert("✅ Script copiado exitosamente!");
         }
     </script>
 
